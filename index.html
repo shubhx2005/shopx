@@ -154,7 +154,11 @@ footer{text-align:center;padding:30px;color:#8492a8;border-top:1px solid #ffffff
 <button onclick="explode()"><span>✧</span>Explore</button>
 <button onclick="vr()"><span>◉</span>VR Mode</button>
 </div>
-<div class="showcase"><img id="heroImg" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1000" alt="Featured product"></div>
+<div class="showcase">
+<button class="slide-arrow prev" onclick="prevHero()">❮</button>
+<img id="heroImg" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1000" alt="Featured product" onclick="details(heroIndex+1)">
+<button class="slide-arrow next" onclick="nextHero()">❯</button>
+</div>
 <div class="callout c1"><b>ADVANCED DESIGN</b><small>Premium materials and modern engineering.</small></div>
 <div class="callout c2"><b>SMART TECHNOLOGY</b><small>Made for your everyday lifestyle.</small></div>
 <div class="callout c3"><b>FUTURE READY</b><small>Discover something extraordinary.</small></div>
