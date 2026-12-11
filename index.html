@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopX | Future Shopping</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#080b14;color:white;overflow-x:hidden}
+:root{--blue:#00d9ff;--purple:#9b5cff}
+header{position:sticky;top:0;z-index:20;background:#080b14ed;backdrop-filter:blur(15px);border-bottom:1px solid #263044;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{font-size:28px;font-weight:900;color:white}.logo span{color:var(--blue)}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:#cbd5e1;text-decoration:none;font-size:13px}
+nav a:hover{color:var(--blue)}
+button{cursor:pointer;border:0}
+.hero{padding:75px 7%;min-height:440px;display:flex;align-items:center;justify-content:space-between;gap:25px;background:radial-gradient(ellipse at 80% 50%,#26306c 0%,#10172e 35%,#080b14 75%)}
+.hero h1{font-size:clamp(38px,6vw,70px);line-height:1.05;margin:15px 0}
+.hero h1 span{color:var(--blue)}
+.hero p{color:#aab5ca;line-height:1.7;max-width:500px}
+.hero img{width:min(40%,350px);filter:drop-shadow(0 0 30px #00d9ff55);animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-18px) rotate(4deg)}}
+.btn{padding:13px 22px;border-radius:9px;background:linear-gradient(100deg,var(--blue),var(--purple));color:#06101b;font-weight:bold;margin-top:20px}
+.section{padding:45px 5%}
+.heading{font-size:28px;margin-bottom:25px}.heading span{color:var(--blue)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.filters button{padding:10px 17px;border-radius:20px;background:#151d30;color:white;border:1px solid #293550}
+.filters button.active,.filters button:hover{background:var(--blue);color:#07111c}
+.search{padding:12px 16px;background:#121a2b;color:white;border:1px solid #33415c;border-radius:10px;min-width:210px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.card{background:linear-gradient(145deg,#151d30,#0c1220);border:1px solid #27344d;border-radius:17px;overflow:hidden;transition:.35s;position:relative}
+.card:hover{transform:translateY(-9px);border-color:var(--blue);box-shadow:0 12px 35px #00d9ff22}
+.product-img{height:205px;background:radial-gradient(circle,#27375a,#101626);display:grid;place-items:center;overflow:hidden}
+.product-img img{width:85%;height:85%;object-fit:contain;transition:.5s}
+.card:hover .product-img img{transform:scale(1.13) rotate(-5deg)}
+.details{padding:17px}
+.tag{font-size:11px;color:var(--blue);letter-spacing:1px}
+.details h3{margin:9px 0;font-size:18px}
+.desc{font-size:12px;color:#9ba9bd;line-height:1.5;min-height:36px}
+.price{font-size:21px;font-weight:bold;margin:12px 0}
+.old{font-size:12px;color:#718096;text-decoration:line-through;margin-left:7px}
+.rating{color:#ffc857;font-size:13px}
+.actions{display:flex;gap:8px;margin-top:12px}
+.actions button{flex:1;padding:10px 5px;border-radius:8px;background:#172b43;color:var(--blue);font-weight:bold}
+.actions button.buy{background:linear-gradient(100deg,var(--blue),var(--purple));color:#06101b}
+.actions button:hover{filter:brightness(1.2)}
+.heart{position:absolute;right:13px;top:13px;background:#101827;color:#ff6b9b;border-radius:50%;width:35px;height:35px;font-size:19px}
+.panel{background:#111a2b;border:1px solid #283750;border-radius:15px;padding:22px;margin-top:20px}
+.profile{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.avatar{width:75px;height:75px;border-radius:50%;background:linear-gradient(130deg,var(--blue),var(--purple));display:grid;place-items:center;font-size:30px;font-weight:bold;color:#07111c}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:20px}
+.stat{background:#172238;padding:17px;border-radius:12px}
+.stat strong{display:block;font-size:23px;color:var(--blue);margin-top:8px}
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #29364d}
+.cart-row button{background:#42202f;color:#ff8da9;padding:8px;border-radius:7px}
+footer{text-align:center;padding:30px;color:#718096;border-top:1px solid #263044}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:40;align-items:center;justify-content:center;padding:15px}
+.modal-box{background:#111a2b;border:1px solid #00d9ff66;border-radius:18px;padding:25px;width:min(520px,100%);max-height:85vh;overflow:auto}
+.modal-box img{width:100%;height:200px;object-fit:contain}
+.close{float:right;background:#26344d;color:white;padding:8px 12px;border-radius:7px}
+@media(max-width:650px){header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:center}.hero{padding:55px 6%;flex-direction:column;text-align:center}.hero img{width:65%}.section{padding:35px 4%}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">SHOP<span>X.</span></div>
+<nav>
+<a href="#home">HOME</a><a href="#products">PRODUCTS</a><a href="#profile">PROFILE</a><a href="#cart">CART 🛒 <span id="cartCount">0</span></a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div>
+<div class="tag">✦ THE FUTURE OF SHOPPING</div>
+<h1>SHOP SMART.<br><span>LIVE BETTER.</span></h1>
+<p>Discover premium technology, fashion and lifestyle products with an extraordinary digital shopping experience.</p>
+<button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">EXPLORE PRODUCTS ↗</button>
+</div>
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" alt="Premium headphones">
+</section>
+
+<section class="section" id="products">
+<h2 class="heading">EXPLORE <span>COLLECTION</span></h2>
+<div class="filters">
+<input class="search" id="search" placeholder="Search products..." oninput="renderProducts()">
+<button class="active" onclick="setCategory('All',this)">All</button>
+<button onclick="setCategory('Electronics',this)">Electronics</button>
+<button onclick="setCategory('Fashion',this)">Fashion</button>
+<button onclick="setCategory('Accessories',this)">Accessories</button>
+</div>
+<div class="products" id="productGrid"></div>
+</section>
+
+<section class="section" id="cart">
+<h2 class="heading">YOUR <span>SHOPPING CART</span></h2>
+<div class="panel" id="cartItems">Your cart is empty. Explore products!</div>
+<div class="panel"><h3>Order Summary</h3><h2 style="color:var(--blue);margin:12px 0" id="cartTotal">₹0</h2><button class="btn" onclick="checkout()">PROCEED TO CHECKOUT ↗</button></div>
+</section>
+
+<section class="section" id="profile">
+<h2 class="heading">DIGITAL <span>PROFILE</span></h2>
+<div class="panel">
+<div class="profile">
+<div class="avatar" id="avatar">U</div>
+<div><h2 id="displayName">ShopX Customer</h2><p style="color:#9ba9bd;margin-top:7px">Premium Member ✦</p></div>
+</div>
+<div style="margin-top:20px;display:grid;gap:10px">
+<input class="search" id="userName" placeholder="Enter your name">
+<input class="search" id="userEmail" type="email" placeholder="Enter your email">
+<button class="btn" style="width:max-content" onclick="saveProfile()">SAVE PROFILE</button>
+</div>
+<div class="stats">
+<div class="stat">Cart Items<strong id="profileCart">0</strong></div>
+<div class="stat">Wishlist<strong id="wishCount">0</strong></div>
+<div class="stat">Orders<strong id="orderCount">0</strong></div>
+</div>
+</div>
+</section>
+
+<footer>© 2026 SHOPX · FUTURE SHOPPING EXPERIENCE</footer>
+
+<div class="modal" id="productModal">
+<div class="modal-box">
+<button class="close" onclick="closeModal()">CLOSE ✕</button>
+<div id="modalContent"></div>
+</div>
+</div>
+
+<script>
+const products=[
+{id:1,name:"Sony WH-1000XM5",category:"Electronics",price:24990,old:29990,rating:"★★★★★ 4.8",brand:"Sony",color:"Black",stock:"In Stock",desc:"Premium wireless noise cancelling headphones with immersive sound.",spec:"Bluetooth 5.2 • 30-hour battery • Active noise cancellation",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"},
+{id:2,name:"Apple Watch Series",category:"Electronics",price:32900,old:39900,rating:"★★★★★ 4.7",brand:"Apple",color:"Silver",stock:"In Stock",desc:"Smart watch with fitness tracking and modern health features.",spec:"AMOLED display • GPS • Water resistant",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"},
+{id:3,name:"Nike Air Sneakers",category:"Fashion",price:5999,old:7999,rating:"★★★★★ 4.6",brand:"Nike",color:"White",stock:"In Stock",desc:"Comfortable everyday sneakers with a sporty premium design.",spec:"Lightweight • Breathable • Cushioned sole",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"},
+{id:4,name:"Classic Sunglasses",category:"Accessories",price:1499,old:2199,rating:"★★★★☆ 4.4",brand:"Urban Style",color:"Black",stock:"In Stock",desc:"Stylish sunglasses designed for everyday comfort.",spec:"UV protection • Lightweight frame",image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500"},
+{id:5,name:"Premium Backpack",category:"Fashion",price:2499,old:3499,rating:"★★★★★ 4.5",brand:"Urban Gear",color:"Black",stock:"In Stock",desc:"Spacious backpack for work, travel and daily essentials.",spec:"Laptop compartment • Water resistant fabric",image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"},
+{id:6,name:"Wireless Speaker",category:"Electronics",price:3999,old:4999,rating:"★★★★★ 4.6",brand:"SoundPro",color:"Blue",stock:"In Stock",desc:"Portable speaker with powerful sound and deep bass.",spec:"Bluetooth • Rechargeable • Portable design",image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500"}
+];
+let category="All",cart=JSON.parse(localStorage.getItem("shopxCart")||"[]"),wishlist=JSON.parse(localStorage.getItem("shopxWish")||"[]"),orders=JSON.parse(localStorage.getItem("shopxOrders")||"[]");
+function money(n){return "₹"+n.toLocaleString("en-IN")}
+function setCategory(c,b){category=c;document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderProducts()}
+function renderProducts(){
+let q=document.getElementById("search").value.toLowerCase();
+let list=products.filter(p=>(category==="All"||p.category===category)&&(p.name.toLowerCase().includes(q)||p.brand.toLowerCase().includes(q)));
+document.getElementById("productGrid").innerHTML=list.map(p=>`
+<div class="card">
+<button class="heart" onclick="toggleWish(${p.id})">${wishlist.includes(p.id)?"♥":"♡"}</button>
+<div class="product-img"><img src="${p.image}" alt="${p.name}"></div>
+<div class="details"><div class="tag">${p.category} · ${p.brand}</div><h3>${p.name}</h3><div class="rating">${p.rating}</div><p class="desc">${p.desc}</p><div class="price">${money(p.price)} <span class="old">${money(p.old)}</span></div>
+<div class="actions"><button onclick="showDetails(${p.id})">DETAILS</button><button class="buy" onclick="addCart(${p.id})">ADD TO CART +</button></div></div></div>`).join("")||"No products found.";
+}
+function showDetails(id){
+let p=products.find(x=>x.id===id);
+document.getElementById("modalContent").innerHTML=`<img src="${p.image}"><div class="tag">${p.category} · ${p.brand}</div><h2 style="margin:12px 0">${p.name}</h2><div class="rating">${p.rating}</div><h2 style="color:var(--blue);margin:15px 0">${money(p.price)} <span class="old">${money(p.old)}</span></h2><p>${p.desc}</p><p style="margin-top:12px;color:#9ba9bd">Brand: ${p.brand}<br>Colour: ${p.color}<br>Availability: ${p.stock}<br>Specifications: ${p.spec}</p><button class="btn" onclick="addCart(${p.id});closeModal()">ADD TO CART</button>`;
+document.getElementById("productModal").style.display="flex";
+}
+function closeModal(){document.getElementById("productModal").style.display="none"}
+function addCart(id){let item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});save();alert("Product added to cart!")}
+function toggleWish(id){wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];localStorage.setItem("shopxWish",JSON.stringify(wishlist));renderProducts();update()}
+function removeCart(id){cart=cart.filter(x=>x.id!==id);save()}
+function save(){localStorage.setItem("shopxCart",JSON.stringify(cart));update()}
+function update(){
+let total=0;
+document.getElementById("cartCount").textContent=cart.reduce((a,x)=>a+x.qty,0);
+document.getElementById("profileCart").textContent=cart.reduce((a,x)=>a+x.qty,0);
+document.getElementById("wishCount").textContent=wishlist.length;
+document.getElementById("orderCount").textContent=orders.length;
+document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>{let p=products.find(y=>y.id===x.id);total+=p.price*x.qty;return `<div class="cart-row"><div><b>${p.name}</b><br><small>${money(p.price)} × ${x.qty}</small></div><button onclick="removeCart(${p.id})">REMOVE</button></div>`}).join(""):"Your cart is empty. Explore products!";
+document.getElementById("cartTotal").textContent=money(total);
+}
+function checkout(){if(!cart.length){alert("Your cart is empty!");return}orders.push({date:new Date().toLocaleDateString(),items:cart.length,total:cart.reduce((a,x)=>a+products.find(p=>p.id===x.id).price*x.qty,0)});localStorage.setItem("shopxOrders",JSON.stringify(orders));cart=[];save();alert("Demo order placed successfully! No payment was taken.")}
+function saveProfile(){let n=document.getElementById("userName").value.trim(),e=document.getElementById("userEmail").value.trim();if(!n){alert("Please enter your name");return}localStorage.setItem("shopxName",n);localStorage.setItem("shopxEmail",e);document.getElementById("displayName").textContent=n;document.getElementById("avatar").textContent=n[0].toUpperCase();alert("Profile saved!")}
+let savedName=localStorage.getItem("shopxName"),savedEmail=localStorage.getItem("shopxEmail");if(savedName){document.getElementById("displayName").textContent=savedName;document.getElementById("avatar").textContent=savedName[0].toUpperCase();document.getElementById("userName").value=savedName;document.getElementById("userEmail").value=savedEmail||""}
+renderProducts();update();
+</script>
+</body>
+</html>
