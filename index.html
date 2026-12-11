@@ -207,6 +207,62 @@ function toast(msg){let t=document.getElementById("toast");if(!t){t=document.cre
 function slideHero(){featured=(featured+1)%photoIds.length;let el=document.getElementById("heroImg");el.style.opacity=0;setTimeout(()=>{el.src=imgUrl(photoIds[featured]);el.style.opacity=1},250)}
 document.getElementById("heroImg").onclick=slideHero;
 setupCats();render();updateCounts();
+ 
+// ===== SHOPX SLIDE ANIMATION =====
+const hero = document.getElementById("heroImg");
+hero.style.transition = "opacity .45s ease, transform .6s ease";
+
+function slideHero() {
+  featured = (featured + 1) % photoIds.length;
+  hero.style.opacity = "0";
+  hero.style.transform = "translateX(45px) scale(.94)";
+
+  setTimeout(() => {
+    hero.src = imgUrl(photoIds[featured]);
+    hero.style.transform = "translateX(-45px) scale(.94)";
+
+    setTimeout(() => {
+      hero.style.opacity = "1";
+      hero.style.transform = "translateX(0) scale(1)";
+    }, 50);
+  }, 350);
+}
+
+hero.onclick = slideHero;
+setInterval(slideHero, 3500);
+
+// ===== DIGITAL CLICK SOUND =====
+let audioContext;
+
+function playClickSound() {
+  try {
+    audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioContext.state === "suspended") audioContext.resume();
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(750, audioContext.currentTime);
+    oscillator.frequency.exponentialRampToValueAtTime(420, audioContext.currentTime + 0.07);
+
+    gain.gain.setValueAtTime(0.045, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.09);
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + 0.09);
+  } catch (e) {}
+}
+
+document.addEventListener("click", function(e) {
+  if (e.target.closest("button, .productImage, nav")) {
+    playClickSound();
+  }
+});
+
 </script>
 </body>
 </html>
