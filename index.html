@@ -231,15 +231,206 @@ footer{text-align:center;padding:30px;color:#8492a8;border-top:1px solid #ffffff
 <div class="toast" id="toast">Added successfully</div>
 
 <script>
-const raw=[
-[1,"Apex Runner X1","SHOPX LAB","Footwear",5999,7999,4.9,"Futuristic performance sneakers with responsive cushioning.","Breathable knit · Energy-return sole","1542291026-7eec264c27ff"],
-[2,"Sonic Pro Headphones","SONY","Electronics",24990,29990,4.8,"Immersive wireless audio with adaptive noise cancellation.","Bluetooth · 30-hour battery","1505740420928-5e560c06d30e"],
-[3,"Nova Smart Watch","APPLE","Electronics",32900,39900,4.7,"A refined smart companion for movement and everyday life.","AMOLED · GPS · Water resistant","1523275335684-37898b6baf30"],
-[4,"AirFlex Sneakers","NIKE","Footwear",7499,9999,4.7,"Street-ready sneakers with a responsive feel.","Mesh upper · Cushioned sole","1600185365483-26d7a4cc7519"],
-[5,"Orbit Camera","CANON","Electronics",54990,62990,4.8,"Capture detailed moments with a versatile compact camera.","24MP · 4K video","1516035069371-29a1b244cc32"],
-[6,"Pulse Speaker","JBL","Electronics",3999,4999,4.6,"Portable sound with rich bass and room-filling audio.","Bluetooth · Rechargeable","1608043152269-423dbba4e7e1"],
-[7,"Urban Explorer Pack","NORTH STAR","Fashion",2499,3499,4.5,"A versatile backpack for work, travel and daily carry.","Laptop sleeve · 22L","1553062407-98eeb64c6a62"],
-[8,"Aero Classic Shades","RAY-BAN","Accessories",4999,6999,4.6,"Timeless sunglasses with a contemporary silhouette.","UV protection · Lightweight","1511499767150-a48a237f0083"],
-[9,"Studio Smartphone","SAMSUNG","Electronics",45999,52999,4.8,"A vivid display and capable camera in a sleek design.","AMOLED · 5G","1511707171634-5f897ff02aa9"],
-[10,"Minimal Chronograph","FOSSIL","Accessories",8999,11999,4.5,"A refined everyday timepiece with classic detailing.","Quartz · Steel case","1524592094714-0f0654e20314"],
-[11,"Cloud Knit Hoodie",
+const catalog = [
+["Nike Air Max","Footwear",5999,"Nike"],["Adidas Ultraboost","Footwear",8999,"Adidas"],["Puma RS-X","Footwear",4999,"Puma"],["Jordan Retro","Footwear",12999,"Nike"],["Running Shoes","Footwear",2999,"Sport"],
+["Sony Headphones","Electronics",24990,"Sony"],["JBL Bluetooth Speaker","Electronics",3999,"JBL"],["Samsung Smartphone","Electronics",45999,"Samsung"],["iPhone Pro","Electronics",129900,"Apple"],["Apple Watch","Electronics",32900,"Apple"],["Gaming Laptop","Electronics",79999,"Gaming"],["Mechanical Keyboard","Electronics",4999,"Tech"],["Wireless Mouse","Electronics",1499,"Logitech"],["Canon Camera","Electronics",54990,"Canon"],["Smart TV","Electronics",39999,"Samsung"],["Tablet Pro","Electronics",28999,"Samsung"],["Power Bank","Electronics",1299,"Tech"],["Wireless Earbuds","Electronics",2499,"Audio"],["Gaming Console","Electronics",39999,"Gaming"],["Smart Projector","Electronics",18999,"Tech"],
+["Leather Jacket","Fashion",4999,"Urban"],["Premium Hoodie","Fashion",1999,"Style"],["Denim Jeans","Fashion",2299,"Levis"],["Cotton T Shirt","Fashion",799,"Fashion"],["Formal Shirt","Fashion",1499,"Style"],["Summer Dress","Fashion",2499,"Fashion"],["Winter Coat","Fashion",5999,"Urban"],["Sports Jacket","Fashion",3499,"Sport"],
+["Classic Sunglasses","Accessories",1499,"Ray Ban"],["Luxury Watch","Accessories",8999,"Fossil"],["Leather Wallet","Accessories",1299,"Urban"],["Travel Backpack","Accessories",2499,"Travel"],["Premium Belt","Accessories",999,"Style"],["Smart Ring","Accessories",4999,"Tech"],["Silver Chain","Accessories",1799,"Fashion"],["Travel Bag","Accessories",2999,"Travel"],
+["Desk Lamp","Home",1899,"Home"],["Modern Chair","Home",4999,"Casa"],["Coffee Maker","Home",3999,"Kitchen"],["Air Purifier","Home",8999,"Home"],["Wall Clock","Home",999,"Decor"],["Bedsheet Set","Home",1499,"Home"],["Water Bottle","Home",699,"Lifestyle"],["LED Lights","Home",599,"Decor"],
+["Perfume","Beauty",2199,"Essence"],["Skin Care Kit","Beauty",1799,"Glow"],["Face Wash","Beauty",399,"Care"],["Hair Dryer","Beauty",1999,"Beauty"],["Makeup Kit","Beauty",2499,"Beauty"],["Sunscreen","Beauty",599,"Care"]
+];
+
+const images=[
+"photo-1542291026-7eec264c27ff","photo-1505740420928-5e560c06d30e","photo-1523275335684-37898b6baf30","photo-1600185365483-26d7a4cc7519","photo-1516035069371-29a1b244cc32","photo-1608043152269-423dbba4e7e1","photo-1553062407-98eeb64c6a62","photo-1511499767150-a48a237f0083","photo-1511707171634-5f897ff02aa9","photo-1524592094714-0f0654e20314"
+];
+
+const products=catalog.map((p,i)=>({
+id:i+1,name:p[0],cat:p[1],price:p[2],brand:p[3],
+old:Math.round(p[2]*1.25),rating:(4.2+(i%8)*.1).toFixed(1),
+desc:"Premium "+p[0]+" with modern design, excellent quality and everyday performance.",
+spec:"Premium quality · Latest collection · Ready to ship",
+img:"https://images.unsplash.com/"+images[i%images.length]+"?auto=format&fit=crop&w=700&q=85"
+}));
+
+let cart=JSON.parse(localStorage.getItem("shopxCart")||"[]");
+let wishes=JSON.parse(localStorage.getItem("shopxWish")||"[]");
+let orders=JSON.parse(localStorage.getItem("shopxOrders")||"[]");
+let selected="All";
+const money=n=>"₹"+Number(n).toLocaleString("en-IN");
+
+function sound(){
+ try{
+ let c=new(window.AudioContext||window.webkitAudioContext)();
+ let o=c.createOscillator(),g=c.createGain();
+ o.frequency.value=620;g.gain.value=.035;
+ o.connect(g);g.connect(c.destination);
+ o.start();o.stop(c.currentTime+.08);
+ o.onended=()=>c.close();
+ }catch(e){}
+}
+function toast(msg){
+ let t=document.getElementById("toast");
+ if(!t)return;
+ t.textContent=msg;t.classList.add("show");
+ setTimeout(()=>t.classList.remove("show"),1800);
+}
+function save(){
+ localStorage.setItem("shopxCart",JSON.stringify(cart));
+ localStorage.setItem("shopxWish",JSON.stringify(wishes));
+ update();
+}
+function render(){
+ let q=document.getElementById("search").value.toLowerCase();
+ let sort=document.getElementById("sort").value;
+ let list=products.filter(p=>
+ (selected==="All"||p.cat===selected)&&
+ (p.name+" "+p.brand+" "+p.cat).toLowerCase().includes(q)
+ );
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);
+ if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ if(sort==="rating")list.sort((a,b)=>b.rating-a.rating);
+
+ document.getElementById("resultCount").textContent=list.length+" PRODUCTS FOUND";
+ document.getElementById("products").innerHTML=list.length?list.map(p=>`
+ <article class="card">
+ <button class="heart" onclick="wish(${p.id})">${wishes.includes(p.id)?"♥":"♡"}</button>
+ <div class="product-image" onclick="details(${p.id})">
+ <img loading="lazy" src="${p.img}" alt="${p.name}">
+ </div>
+ <div class="card-content">
+ <div class="tag">${p.cat} / ${p.brand}</div>
+ <h3>${p.name}</h3>
+ <div class="rating">★★★★★ ${p.rating}</div>
+ <div class="desc">${p.desc}</div>
+ <div class="card-price">${money(p.price)} <del>${money(p.old)}</del></div>
+ <div class="card-buttons">
+ <button onclick="details(${p.id})">DETAILS</button>
+ <button class="add" onclick="add(${p.id})">ADD +</button>
+ </div></div></article>`).join(""):'<div class="empty">No products found. Try another search.</div>';
+}
+function category(c,b){
+ selected=c;
+ document.querySelectorAll(".categories button").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");render();
+}
+function add(id){
+ let p=cart.find(x=>x.id===id);
+ if(p)p.qty++;else cart.push({id,qty:1});
+ save();sound();toast("Product added to cart!");
+}
+function wish(id){
+ wishes=wishes.includes(id)?wishes.filter(x=>x!==id):[...wishes,id];
+ save();render();sound();toast("Wishlist updated!");
+}
+function update(){
+ let count=cart.reduce((a,x)=>a+x.qty,0);
+ let total=cart.reduce((a,x)=>a+products[x.id-1].price*x.qty,0);
+ document.getElementById("cartCount").textContent=count;
+ document.getElementById("miniTotal").textContent=money(total);
+ document.getElementById("miniCart").textContent=count+" items in your bag";
+ document.getElementById("cartTotal").textContent=money(total);
+ document.getElementById("cartLines").innerHTML=cart.map(x=>{
+ let p=products[x.id-1];
+ return `<div class="cart-line">
+ <img src="${p.img}"><div><b>${p.name}</b>
+ <small>${money(p.price)}</small>
+ <div class="qty">
+ <button onclick="qty(${p.id},-1)">−</button>${x.qty}
+ <button onclick="qty(${p.id},1)">+</button>
+ <button class="remove" onclick="qty(${p.id},-${x.qty})">REMOVE</button>
+ </div></div></div>`;
+ }).join("")||'<div class="empty">Your cart is empty!</div>';
+ document.getElementById("statCart").textContent=count;
+ document.getElementById("statWish").textContent=wishes.length;
+ document.getElementById("statOrders").textContent=orders.length;
+}
+function qty(id,n){
+ let p=cart.find(x=>x.id===id);
+ if(!p)return;
+ p.qty+=n;
+ if(p.qty<=0)cart=cart.filter(x=>x.id!==id);
+ save();sound();
+}
+function openCart(){
+ update();document.getElementById("drawer").classList.add("open");sound();
+}
+function closeCart(){document.getElementById("drawer").classList.remove("open")}
+function openModal(id){document.getElementById(id).classList.add("open");sound()}
+function closeModal(id){document.getElementById(id).classList.remove("open")}
+function details(id){
+ let p=products[id-1];
+ document.getElementById("detail").innerHTML=`
+ <div class="detail"><img src="${p.img}">
+ <div><div class="eyebrow">${p.cat} / ${p.brand}</div>
+ <h2>${p.name}</h2><div class="rating">★★★★★ ${p.rating}</div>
+ <div class="price">${money(p.price)} <del>${money(p.old)}</del></div>
+ <p>${p.desc}</p><p>${p.spec}</p>
+ <button class="primary" onclick="add(${id});closeModal('productModal')">ADD TO CART</button>
+ <button class="secondary" onclick="wish(${id})">♡ WISHLIST</button>
+ </div></div>`;
+ openModal("productModal");
+}
+function openWishes(){
+ document.getElementById("wishItems").innerHTML=wishes.map(id=>{
+ let p=products[id-1];
+ return `<div class="cart-line"><img src="${p.img}">
+ <div><b>${p.name}</b><small>${money(p.price)}</small>
+ <button class="remove" onclick="wish(${id});openWishes()">REMOVE</button>
+ <button class="remove" onclick="add(${id})">ADD TO CART</button></div></div>`;
+ }).join("")||'<div class="empty">Wishlist is empty.</div>';
+ openModal("wishModal");
+}
+function openProfile(){
+ let n=localStorage.getItem("shopxName")||"";
+ document.getElementById("name").value=n;
+ document.getElementById("email").value=localStorage.getItem("shopxEmail")||"";
+ document.getElementById("profileTitle").textContent=n||"Your Profile";
+ document.getElementById("profileAvatar").textContent=(n||"S")[0].toUpperCase();
+ update();openModal("profileModal");
+}
+function saveProfile(){
+ let n=document.getElementById("name").value.trim();
+ if(!n){toast("Enter your name first");return}
+ localStorage.setItem("shopxName",n);
+ localStorage.setItem("shopxEmail",document.getElementById("email").value);
+ document.getElementById("profileTitle").textContent=n;
+ document.getElementById("profileAvatar").textContent=n[0].toUpperCase();
+ toast("Profile saved!");
+}
+function checkout(){
+ if(!cart.length){toast("Cart is empty");return}
+ let total=cart.reduce((a,x)=>a+products[x.id-1].price*x.qty,0);
+ orders.push({date:new Date().toISOString(),total});
+ localStorage.setItem("shopxOrders",JSON.stringify(orders));
+ cart=[];save();closeCart();toast("Demo order placed!");
+}
+function rotate(){
+ let im=document.getElementById("heroImg");
+ im.style.transform=im.style.transform?"":"rotateY(180deg)";
+}
+function zoom(){
+ let im=document.getElementById("heroImg");
+ im.style.scale=im.style.scale==="1.3"?"1":"1.3";
+}
+function explode(){
+ document.getElementById("heroImg").animate(
+ [{transform:"scale(1)"},{transform:"scale(1.25) rotate(8deg)"},{transform:"scale(1)"}],
+ {duration:700});
+}
+function vr(){
+ let s=document.getElementById("stage");
+ s.style.boxShadow="0 0 65px #a46bff";
+}
+function setHero(p){
+ document.getElementById("heroImg").src=p.img;
+ document.getElementById("heroName").textContent=p.name.toUpperCase();
+ document.getElementById("heroBrand").textContent=p.brand;
+ document.getElementById("heroPrice").textContent=money(p.price);
+}
+setHero(products[0]);
+render();
+update();
+</script>
+</body>
+</html>
+
