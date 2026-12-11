@@ -129,7 +129,23 @@ footer{text-align:center;padding:30px;color:#8492a8;border-top:1px solid #ffffff
  .product-image{height:145px}.card-content{padding:10px}
  .section h2{font-size:22px}.features{grid-template-columns:1fr}
  .detail{grid-template-columns:1fr}.detail img{height:180px}
+}.slide-arrow{
+position:absolute;z-index:10;top:50%;transform:translateY(-50%);
+width:46px;height:46px;border:1px solid #00eaff88;
+border-radius:50%;background:#061528cc;color:#00eaff;
+font-size:22px;cursor:pointer;backdrop-filter:blur(12px);
+box-shadow:0 0 20px #00eaff44;transition:.3s;
 }
+.slide-arrow:hover{
+background:#00eaff;color:#061528;
+box-shadow:0 0 35px #00eaff;
+transform:translateY(-50%) scale(1.15);
+}
+.slide-arrow.prev{left:12px}
+.slide-arrow.next{right:12px}
+.showcase img{cursor:pointer;transition:transform .65s,opacity .35s,filter .5s}
+.showcase img.slide-out{opacity:0;transform:translateX(-100px) scale(.8);filter:blur(12px)}
+.showcase img.slide-in{opacity:1;transform:translateX(0) scale(1);filter:drop-shadow(0 0 28px #00d9ff88)}
 </style>
 </head>
 <body>
