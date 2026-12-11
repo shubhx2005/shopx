@@ -276,6 +276,30 @@ let cart=JSON.parse(localStorage.getItem("shopxCart")||"[]");
 let wishes=JSON.parse(localStorage.getItem("shopxWish")||"[]");
 let orders=JSON.parse(localStorage.getItem("shopxOrders")||"[]");
 let selected="All";
+ let heroIndex=0;
+
+function showHero(index){
+ heroIndex=(index+products.length)%products.length;
+ let p=products[heroIndex];
+ let im=document.getElementById("heroImg");
+
+ im.classList.remove("slide-in");
+ im.classList.add("slide-out");
+
+ setTimeout(()=>{
+  im.src=p.img;
+  document.getElementById("heroName").textContent=p.name;
+  document.getElementById("heroBrand").textContent=p.brand+" / "+p.cat;
+  document.getElementById("heroPrice").textContent=money(p.price);
+  im.classList.remove("slide-out");
+  im.classList.add("slide-in");
+ },250);
+}
+
+function nextHero(){showHero(heroIndex+1)}
+function prevHero(){showHero(heroIndex-1)}
+
+setInterval(nextHero,4000);
 const money=n=>"₹"+Number(n).toLocaleString("en-IN");
 
 function sound(){
