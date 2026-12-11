@@ -134,88 +134,86 @@ footer{border-top:1px solid var(--line);padding:30px 5%;text-align:center;color:
  </div>
 </div>
 <script>
-const photoIds=[
-"photo-1505740420928-5e560c06d30e","photo-1523275335684-37898b6baf30","photo-1542291026-7eec264c27ff","photo-1526170375885-4d8ecf77b99f","photo-1503602642458-232111445657","photo-1529139574466-a303027c1d8b","photo-1546868871-7041f2a55e12","photo-1583394838336-acd977736f90","photo-1511707171634-5f897ff02aa9","photo-1546435770-a3e426bf472b","photo-1526170375885-4d8ecf77b99f","photo-1491553895911-0055eca6402d"
-];
-const originals=[
-["Wireless Headphones","Electronics",2499,4.8],["Smart Watch Pro","Electronics",3999,4.7],["Running Sneakers","Footwear",1999,4.6],["Classic Wrist Watch","Accessories",1499,4.5],["Premium Camera","Electronics",15999,4.9],["Modern Chair","Home",4999,4.6],["Designer Jacket","Fashion",2999,4.7],["Bluetooth Speaker","Electronics",1799,4.4],["Smartphone X","Electronics",18999,4.8],["Gaming Headset","Electronics",2299,4.6],
-["Travel Backpack","Accessories",2499,4.5],["Casual T-Shirt","Fashion",699,4.3],["Sports Shoes","Footwear",2199,4.7],["Sunglasses","Accessories",999,4.4],["Desk Lamp","Home",1299,4.5],["Coffee Maker","Home",3499,4.6],["Fitness Band","Electronics",1799,4.4],["Wireless Mouse","Electronics",799,4.5],["Keyboard RGB","Electronics",1599,4.7],["Leather Wallet","Accessories",899,4.3],
-["Denim Jeans","Fashion",1599,4.6],["Hoodie","Fashion",1899,4.7],["Running Shorts","Fashion",799,4.2],["Formal Shoes","Footwear",2799,4.5],["Sneaker Classic","Footwear",2499,4.8],["Floor Lamp","Home",2599,4.4],["Wall Clock","Home",1199,4.3],["Water Bottle","Sports",499,4.5],["Yoga Mat","Sports",899,4.6],["Football","Sports",799,4.4],
-["Face Wash","Beauty",349,4.3],["Skin Care Kit","Beauty",1299,4.5],["Perfume","Beauty",999,4.6],["Hair Dryer","Beauty",1599,4.4],["Sofa Cushion","Home",599,4.2],["Table Decor","Home",799,4.3],["Toy Robot","Toys",1499,4.7],["Building Blocks","Toys",899,4.6],["Action Figure","Toys",699,4.4],["Board Game","Toys",1199,4.5],
-["Laptop Stand","Electronics",1099,4.6],["Tablet Case","Accessories",599,4.3],["Travel Mug","Home",499,4.4],["Gym Gloves","Sports",399,4.2],["Cricket Bat","Sports",1899,4.7],["Kids Backpack","Accessories",799,4.4],["Bluetooth Earbuds","Electronics",1499,4.8],["Portable Charger","Electronics",1299,4.5],["Graphic Tee","Fashion",799,4.4],["Winter Sweater","Fashion",1699,4.6]
-];
-const extraNames={
-Electronics:["Ultra HD Monitor","Gaming Laptop","Wireless Keyboard","Power Bank","Smart Projector","Noise Cancelling Buds","Action Camera","Mechanical Keyboard","USB Hub","Portable SSD","Smart Home Hub","LED Strip Lights","Phone Gimbal","VR Headset","Wireless Charger","Mini Drone","Tablet Pro","Webcam HD","Laptop Cooling Pad","Gaming Controller"],
-Fashion:["Cotton Shirt","Premium Kurta","Summer Dress","Slim Fit Trousers","Denim Jacket","Printed Hoodie","Casual Blazer","Polo T-Shirt","Winter Coat","Track Pants","Linen Shirt","Cargo Pants","Ethnic Wear","Party Dress","Sports Jersey","Formal Shirt","Leather Belt","Oversized Tee","Rain Jacket","Classic Sweatshirt"],
-Footwear:["Street Sneakers","Running Trainers","Leather Loafers","High Top Shoes","Sports Sandals","Walking Shoes","Classic Boots","Training Shoes","Slip On Shoes","Canvas Sneakers","Trekking Shoes","Formal Oxfords","Casual Slides","Court Sneakers","Basketball Shoes","Kids Sneakers","Daily Wear Shoes","Premium Sandals","Hiking Boots","Lightweight Runners"],
-Accessories:["Smart Backpack","Leather Handbag","Travel Pouch","Card Holder","Premium Cap","Laptop Sleeve","Crossbody Bag","Metal Bracelet","Analog Watch","Travel Organizer","Keychain Set","Minimal Necklace","Sports Cap","Passport Holder","Premium Scarf","Laptop Bag","Compact Umbrella","Fashion Ring","Travel Wallet","Sling Bag"],
-Home:["Bedside Table","Modern Bookshelf","Kitchen Organizer","Soft Blanket","Ceramic Vase","Dining Set","Storage Basket","LED Desk Light","Wall Art","Bedsheet Set","Floor Mat","Modern Mirror","Table Runner","Laundry Basket","Glass Bottle Set","Cushion Cover","Planter Pot","Serving Tray","Kitchen Rack","Decorative Clock"],
-Beauty:["Vitamin C Serum","Moisturizer","Sunscreen SPF","Lip Care Set","Body Lotion","Makeup Brush Kit","Face Mask Pack","Shampoo Set","Conditioner","Hair Serum","Nail Care Kit","Body Wash","Beard Grooming Kit","Eye Cream","Toner","Compact Powder","Lipstick Set","Hair Oil","Bath Essentials","Makeup Organizer"],
-Sports:["Dumbbell Set","Resistance Bands","Skipping Rope","Sports Bottle","Cycling Helmet","Tennis Racket","Badminton Set","Fitness Roller","Knee Support","Training Gloves","Cricket Gloves","Football Shoes","Camping Tent","Hiking Bag","Sports Towel","Punching Bag","Exercise Ball","Gym Mat","Cycling Gloves","Swimming Goggles"],
-Toys:["Remote Car","Puzzle Set","Soft Teddy","Toy Train","Dinosaur Figure","Kids Drawing Kit","Mini Basketball","Robot Kit","Doll House","Science Kit","Magic Set","Toy Helicopter","Kids Scooter","Musical Keyboard","Wooden Puzzle","Building Blocks Pro","Toy Kitchen","Stuffed Animal","Learning Cards","Race Track"]
-};
-const categories=["All","Electronics","Fashion","Footwear","Accessories","Home","Beauty","Sports","Toys"];
-let products=originals.map((p,i)=>({id:i+1,name:p[0],cat:p[1],price:p[2],rating:p[3],img:photoIds[i%photoIds.length]}));
-Object.entries(extraNames).forEach(([cat,names])=>names.forEach((name,i)=>{let id=products.length+1;products.push({id,name,cat,price:Math.round((399+i*317+(cat.length*89))/100)*100,rating:+(4.1+(i%9)*.1).toFixed(1),img:photoIds[(id*3)%photoIds.length]})}));
-let active="All",cart=JSON.parse(localStorage.getItem("sxCart")||"[]"),wishlist=JSON.parse(localStorage.getItem("sxWish")||"[]"),orders=JSON.parse(localStorage.getItem("sxOrders")||"[]");
-let featured=0;
-const money=n=>"₹"+Number(n).toLocaleString("en-IN");
-function save(){localStorage.setItem("sxCart",JSON.stringify(cart));localStorage.setItem("sxWish",JSON.stringify(wishlist));localStorage.setItem("sxOrders",JSON.stringify(orders));updateCounts()}
-function updateCounts(){document.getElementById("cartCount").textContent=cart.reduce((a,b)=>a+b.qty,0);document.getElementById("wishCount").textContent=wishlist.length}
-function imgUrl(id){return "https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=650&q=80"}
-function setupCats(){document.getElementById("categories").innerHTML=categories.map(c=>`<button class="cat ${active===c?"active":""}" onclick="showCategory('${c}')">${c}</button>`).join("")}
-function showCategory(c){active=c;setupCats();render();document.getElementById("shop").scrollIntoView({behavior:"smooth"})}
-function goHome(){active="All";setupCats();render();window.scrollTo({top:0,behavior:"smooth"})}
-function render(){
- let q=document.getElementById("search").value.toLowerCase(),sort=document.getElementById("sort").value;
- let list=products.filter(p=>(active==="All"||p.cat===active)&&(p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)));
- if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);if(sort==="rating")list.sort((a,b)=>b.rating-a.rating);
- document.getElementById("resultTitle").innerHTML=active==="All"?'ALL <span>PRODUCTS</span>':active.toUpperCase()+' <span>COLLECTION</span>';
- document.getElementById("resultCount").textContent=list.length+" products";
- document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="product">
- <div class="productImage" onclick="details(${p.id})"><span class="tag">NEW ARRIVAL</span><img loading="lazy" src="${imgUrl(p.img)}" alt="${p.name}"></div>
- <button class="heart ${wishlist.includes(p.id)?"on":""}" onclick="toggleWish(${p.id})">${wishlist.includes(p.id)?"♥":"♡"}</button>
- <div class="productInfo"><div class="category">${p.cat}</div><h3>${p.name}</h3><div class="rating">★ ${p.rating} / 5</div><div class="price">${money(p.price)} <span class="old">${money(Math.round(p.price*1.25))}</span></div><div class="cardButtons"><button class="add" onclick="addCart(${p.id})">ADD TO CART</button><button class="details" onclick="details(${p.id})">DETAILS</button></div></div>
- </article>`).join(""):'<div class="empty">No products found. Try another search.</div>';
+ 
+setupCats();
+render();
+updateCounts();
+
+// ===== SMOOTH HERO SLIDE =====
+const hero = document.getElementById("heroImg");
+
+hero.style.transition = "opacity .4s ease, translate .55s ease";
+hero.style.cursor = "pointer";
+
+let sliding = false;
+
+function slideHero() {
+  if (sliding) return;
+  sliding = true;
+
+  hero.style.opacity = "0";
+  hero.style.translate = "45px 0";
+
+  setTimeout(() => {
+    featured = (featured + 1) % photoIds.length;
+    hero.src = imgUrl(photoIds[featured]);
+
+    hero.style.translate = "-45px 0";
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        hero.style.opacity = "1";
+        hero.style.translate = "0 0";
+        setTimeout(() => sliding = false, 550);
+      });
+    });
+  }, 350);
 }
-function addCart(id){let item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});save();toast("Added to cart")}
-function toggleWish(id){wishlist.includes(id)?wishlist=wishlist.filter(x=>x!==id):wishlist.push(id);save();render()}
-function updateQty(id,change){let x=cart.find(p=>p.id===id);if(!x)return;x.qty+=change;if(x.qty<=0)cart=cart.filter(p=>p.id!==id);save();openCart()}
-function removeCart(id){cart=cart.filter(p=>p.id!==id);save();openCart()}
-function openModal(title,html){document.getElementById("modalTitle").textContent=title;document.getElementById("modalBody").innerHTML=html;document.getElementById("overlay").classList.add("show")}
-function closeModal(){document.getElementById("overlay").classList.remove("show")}
-function backdropClose(e){if(e.target.id==="overlay")closeModal()}
-function openCart(){
- let rows=cart.map(x=>{let p=products.find(z=>z.id===x.id);return `<div class="cartRow"><img src="${imgUrl(p.img)}"><div><b>${p.name}</b><br><small>${money(p.price)} each</small><div class="qty"><button onclick="updateQty(${p.id},-1)">−</button>${x.qty}<button onclick="updateQty(${p.id},1)">+</button></div></div><button class="close" onclick="removeCart(${p.id})">✕</button></div>`}).join("");
- let total=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);
- openModal("YOUR CART",rows||'<div class="empty">Your cart is empty.</div>');
- document.getElementById("modalBody").innerHTML+=`<div class="total"><span>Total</span><span>${money(total)}</span></div><button class="primary full" onclick="checkout()" ${cart.length?"":"disabled"}>PLACE DEMO ORDER →</button><p class="notice">Demo checkout only. No payment will be collected.</p>`;
+
+hero.addEventListener("click", slideHero);
+
+// Automatic slide every 3.5 seconds
+setInterval(slideHero, 3500);
+
+// ===== CLICK SOUND =====
+let audioContext;
+
+function playClickSound() {
+  try {
+    audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+
+    if (audioContext.state === "suspended") audioContext.resume();
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(750, audioContext.currentTime);
+    oscillator.frequency.exponentialRampToValueAtTime(420, audioContext.currentTime + 0.07);
+
+    gain.gain.setValueAtTime(0.045, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.1);
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + 0.1);
+  } catch (error) {}
 }
-function checkout(){if(!cart.length)return;orders.unshift({date:new Date().toLocaleString(),items:cart.map(x=>({...x})),total:cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0)});cart=[];save();openModal("ORDER CONFIRMED",'<div class="empty">✓<h2 style="margin:15px">Your demo order is placed!</h2><p>Thank you for shopping with SHOPX.</p></div>')}
-function openWishlist(){let list=products.filter(p=>wishlist.includes(p.id));openModal("YOUR WISHLIST",list.length?list.map(p=>`<div class="cartRow"><img src="${imgUrl(p.img)}"><div><b>${p.name}</b><br><small>${money(p.price)}</small><br><button class="linkbtn" onclick="addCart(${p.id})">Add to cart</button></div><button class="close" onclick="toggleWish(${p.id});openWishlist()">✕</button></div>`).join(""):'<div class="empty">No saved products yet.</div>')}
-function details(id){let p=products.find(x=>x.id===id);openModal("PRODUCT DETAILS",`<div class="detailLayout"><img src="${imgUrl(p.img)}"><div><div class="category">${p.cat}</div><h2 style="margin:12px 0">${p.name}</h2><div class="rating">★ ${p.rating} / 5</div><div class="price">${money(p.price)}</div><p>Discover quality and style with this ${p.name}. A great addition to your everyday collection.</p><p>✓ Quality checked<br>✓ Demo product listing<br>✓ Easy cart management</p><button class="primary full" onclick="addCart(${p.id})">ADD TO CART</button></div></div>`)}
-function openProfile(){openModal("MY PROFILE",`<div class="profileLinks"><button onclick="profilePage('Account')">👤 My Account</button><button onclick="profilePage('Orders')">📦 My Orders (${orders.length})</button><button onclick="profilePage('Addresses')">📍 Saved Addresses</button><button onclick="profilePage('Settings')">⚙️ Settings</button></div><p class="notice">This is a demo profile. No real account or login is connected.</p>`)}
-function profilePage(page){
- let html="";
- if(page==="Orders")html=orders.length?orders.map((o,i)=>`<div class="cartRow"><div>📦</div><div><b>Order #${orders.length-i}</b><br><small>${o.date} • ${o.items.length} product types</small></div><b>${money(o.total)}</b></div>`).join(""):'<div class="empty">No orders yet.</div>';
- else if(page==="Account")html='<div class="empty">Welcome to SHOPX!<p>Your demo account is active on this device.</p></div>';
- else if(page==="Addresses")html='<div class="empty">No saved addresses.<p>Address management is a demo feature.</p></div>';
- else html='<div class="empty">SHOPX preferences<p>Theme: Dark futuristic<br>Notifications: Demo only</p></div>';
- openModal(page.toUpperCase(),html);
-}
-function toast(msg){let t=document.getElementById("toast");if(!t){t=document.createElement("div");t.id="toast";t.style.cssText="position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#00e5ff;color:#00121c;padding:13px 22px;border-radius:10px;font-weight:800;z-index:100;box-shadow:0 5px 25px #00e5ff55";document.body.appendChild(t)}t.textContent=msg;t.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display="none",1800)}
-function slideHero(){featured=(featured+1)%photoIds.length;let el=document.getElementById("heroImg");el.style.opacity=0;setTimeout(()=>{el.src=imgUrl(photoIds[featured]);el.style.opacity=1},250)}
-document.getElementById("heroImg").onclick=slideHero;
+
+document.addEventListener("click", function(event) {
+  if (event.target.closest("button, .productImage, nav, #heroImg")) {
+    playClickSound();
+  }
+});
+
+
 setupCats();render();updateCounts();
  
 // ===== SHOPX SLIDE ANIMATION =====
 const hero = document.getElementById("heroImg");
 hero.style.transition = "opacity .45s ease, transform .6s ease";
-
-function slideHero() {
-  featured = (featured + 1) % photoIds.length;
-  hero.style.opacity = "0";
-  hero.style.transform = "translateX(45px) scale(.94)";
 
   setTimeout(() => {
     hero.src = imgUrl(photoIds[featured]);
