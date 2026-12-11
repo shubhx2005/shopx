@@ -1162,6 +1162,227 @@ $("heroNext").title="Show next featured product";
 console.log("SHOPX UPGRADE LOADED");
 </script>
 
+<style>
+/* SHOPX MANUAL PRODUCT SLIDER */
+#shopxSlideControls{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;margin:18px 0;
+}
+#shopxSlideControls button{
+ background:#101b30;color:#00eaff;border:1px solid #00eaff66;
+ padding:12px 20px;border-radius:10px;font-weight:800;
+}
+#productGrid{
+ display:flex!important;gap:18px!important;
+ overflow-x:auto!important;overflow-y:hidden!important;
+ scroll-snap-type:x mandatory;scroll-behavior:smooth;
+ padding:12px 4px 25px;
+ scrollbar-width:thin;scrollbar-color:#00eaff #101b30;
+}
+#productGrid .product-card{
+ flex:0 0 260px;scroll-snap-align:center;
+ transition:transform .45s cubic-bezier(.2,.8,.2,1),
+ box-shadow .4s,border-color .4s;
+ border:1px solid #00eaff22;
+}
+#productGrid .product-card:hover{
+ transform:translateY(-10px) scale(1.025);
+ border-color:#00eaff;
+ box-shadow:0 18px 45px #00eaff30;
+}
+#productGrid .product-image img{
+ transition:transform .7s cubic-bezier(.2,.8,.2,1);
+}
+#productGrid .product-card:hover .product-image img{
+ transform:scale(1.12) rotate(-3deg);
+}
+#shopxDetail360{
+ background:radial-gradient(circle,#193454,#081020 70%);
+ border:1px solid #00eaff55;border-radius:18px;
+ padding:18px;text-align:center;margin:18px 0;
+ perspective:1000px;overflow:hidden;
+}
+#shopxDetail360 img{
+ width:100%;height:260px;object-fit:contain;
+ cursor:grab;touch-action:none;user-select:none;
+ filter:drop-shadow(0 15px 25px #00eaff55);
+ transition:filter .2s;
+}
+#shopxDetail360 img:active{cursor:grabbing}
+#shopxDetail360 input{width:100%;accent-color:#00eaff}
+.shopx-spec-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 0;
+}
+.shopx-spec{
+ background:#142139;border:1px solid #00eaff22;
+ padding:12px;border-radius:9px;color:#aab4c9;font-size:11px;
+}
+.shopx-spec b{display:block;color:#00eaff;margin-top:6px}
+.shopx-detail-title{font-family:Orbitron,sans-serif;color:white}
+.shopx-detail-note{color:#9eabc2;font-size:12px;line-height:1.7}
+.shopx-detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:600px){
+ #productGrid .product-card{flex-basis:78vw}
+ #shopxDetail360 img{height:220px}
+}
+</style>
+
+<script>
+/* MANUAL PRODUCT SLIDER CONTROLS */
+(function(){
+ const grid=document.getElementById("productGrid");
+ if(!grid)return;
+
+ const controls=document.createElement("div");
+ controls.id="shopxSlideControls";
+ controls.innerHTML=`
+ <button id="shopxPrev">← PREVIOUS</button>
+ <span style="color:#00eaff;font-size:10px;letter-spacing:2px">SWIPE / SLIDE PRODUCTS</span>
+ <button id="shopxNext">NEXT →</button>`;
+ grid.parentNode.insertBefore(controls,grid);
+
+ document.getElementById("shopxPrev").onclick=()=>{
+  grid.scrollBy({left:-grid.clientWidth*.8,behavior:"smooth"});
+ };
+ document.getElementById("shopxNext").onclick=()=>{
+  grid.scrollBy({left:grid.clientWidth*.8,behavior:"smooth"});
+ };
+
+ /* DRAG TO SLIDE ON DESKTOP */
+ let down=false,start=0,scroll=0;
+ grid.addEventListener("pointerdown",e=>{
+  if(e.target.closest("button"))return;
+  down=true;start=e.clientX;scroll=grid.scrollLeft;
+  grid.style.scrollSnapType="none";
+ });
+ grid.addEventListener("pointermove",e=>{
+  if(!down)return;
+  grid.scrollLeft=scroll-(e.clientX-start);
+ });
+ ["pointerup","pointercancel","pointerleave"].forEach(ev=>{
+  grid.addEventListener(ev,()=>{
+   down=false;grid.style.scrollSnapType="x mandatory";
+  });
+ });
+})();
+
+/* PRODUCT DETAILS + DRAG ROTATION DEMO */
+showProduct=function(id){
+ const p=products[id];
+ if(!p)return;
+
+ const discount=Math.max(0,Math.round((1-p[2]/p[3])*100));
+ const sku="SHOPX-"+(1001+id);
+
+ $("productDetails").innerHTML=`
+ <div class="shopx-detail-title">
+  <p class="eyebrow">${p[1].toUpperCase()} / PRODUCT DETAILS</p>
+  <h2>${p[0]}</h2>
+ </div>
+
+ <div id="shopxDetail360">
+  <p style="color:#00eaff;font-size:11px;letter-spacing:2px">
+   INTERACTIVE 360° ROTATION DEMO
+  </p>
+  <img id="shopxRotateImage" src="${p[4]}" alt="${p[0]}">
+  <p class="shopx-detail-note">
+   Image ko finger se hold karke left-right aur up-down drag karo.
+  </p>
+  <input id="shopxRotateRange" type="range" min="0" max="360" value="0">
+  <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+   <button class="filter-btn" id="shopxTurnLeft">↶ LEFT</button>
+   <button class="filter-btn" id="shopxTurnRight">RIGHT ↷</button>
+   <button class="filter-btn" id="shopxReset">RESET VIEW</button>
+  </div>
+ </div>
+
+ <div class="shopx-spec-grid">
+  <div class="shopx-spec">PRODUCT NAME<b>${p[0]}</b></div>
+  <div class="shopx-spec">CATEGORY<b>${p[1]}</b></div>
+  <div class="shopx-spec">PRODUCT ID<b>${sku}</b></div>
+  <div class="shopx-spec">PRICE<b>${money(p[2])}</b></div>
+  <div class="shopx-spec">MRP<b>${money(p[3])}</b></div>
+  <div class="shopx-spec">SAVING<b>${money(p[3]-p[2])}</b></div>
+  <div class="shopx-spec">DISCOUNT<b>${discount}% demo</b></div>
+  <div class="shopx-spec">AVAILABILITY<b>Demo stock</b></div>
+  <div class="shopx-spec">RATING<b>4.8 / 5 demo</b></div>
+  <div class="shopx-spec">CONDITION<b>New demo item</b></div>
+ </div>
+
+ <h3 style="color:#00eaff">PRODUCT DESCRIPTION</h3>
+ <p class="shopx-detail-note">
+  ${p[0]} is listed in the ${p[1]} collection at SHOPX.
+  Listed price: ${money(p[2])}. This is a demonstration
+  product listing. Actual manufacturer specifications,
+  dimensions, material, warranty and delivery information
+  are not available in this demo catalogue.
+ </p>
+
+ <div class="shopx-detail-actions">
+  <button class="primary-btn" id="shopxDetailAdd">ADD TO CART +</button>
+  <button class="filter-btn" id="shopxDetailWish">♡ ADD TO WISHLIST</button>
+ </div>`;
+
+ openModal("productModal");
+ $("shopxDetailAdd").onclick=()=>addCart(id);
+ $("shopxDetailWish").onclick=()=>toggleWish(id);
+
+ let rx=0,ry=0,drag=false,lastX=0,lastY=0;
+ const img=$("shopxRotateImage");
+ const range=$("shopxRotateRange");
+
+ function paint(){
+  img.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
+  range.value=((ry%360)+360)%360;
+ }
+ img.onpointerdown=e=>{
+  drag=true;lastX=e.clientX;lastY=e.clientY;
+  img.setPointerCapture(e.pointerId);
+ };
+ img.onpointermove=e=>{
+  if(!drag)return;
+  ry+=(e.clientX-lastX)*1.2;
+  rx-=(e.clientY-lastY)*1.1;
+  rx=Math.max(-65,Math.min(65,rx));
+  lastX=e.clientX;lastY=e.clientY;paint();
+ };
+ img.onpointerup=()=>drag=false;
+ img.onpointercancel=()=>drag=false;
+
+ range.oninput=()=>{ry=Number(range.value);paint()};
+ $("shopxTurnLeft").onclick=()=>{ry-=35;paint()};
+ $("shopxTurnRight").onclick=()=>{ry+=35;paint()};
+ $("shopxReset").onclick=()=>{rx=0;ry=0;paint()};
+};
+
+/* MANUAL HERO SLIDE WITH STRONGER TRANSITION */
+let shopxHeroBusy=false;
+nextHero=function(){
+ if(shopxHeroBusy)return;
+ shopxHeroBusy=true;
+ const img=$("heroImg");
+ currentHero=(currentHero+1)%products.length;
+ img.style.transition="all .55s cubic-bezier(.7,0,.2,1)";
+ img.style.opacity="0";
+ img.style.transform="translateX(100px) scale(.72) rotateY(-30deg)";
+ setTimeout(()=>{
+  img.src=products[currentHero][4];
+  img.style.transform="translateX(-100px) scale(.72) rotateY(30deg)";
+  requestAnimationFrame(()=>{
+   requestAnimationFrame(()=>{
+    img.style.opacity="1";
+    img.style.transform="translateX(0) scale(1) rotateY(0)";
+    setTimeout(()=>shopxHeroBusy=false,600);
+   });
+  });
+ },300);
+};
+$("heroNext").onclick=nextHero;
+$("heroImg").onclick=nextHero;
+
+console.log("SHOPX MANUAL SLIDER + PRODUCT DETAILS READY");
+</script>
+
 </body>
  </html>
  
