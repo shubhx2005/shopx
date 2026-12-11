@@ -1,176 +1,245 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ShopX | Future Shopping</title>
+<title>SHOPX | Future Shopping</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#080b14;color:white;overflow-x:hidden}
-:root{--blue:#00d9ff;--purple:#9b5cff}
-header{position:sticky;top:0;z-index:20;background:#080b14ed;backdrop-filter:blur(15px);border-bottom:1px solid #263044;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px}
-.logo{font-size:28px;font-weight:900;color:white}.logo span{color:var(--blue)}
-nav{display:flex;gap:20px;flex-wrap:wrap}
-nav a{color:#cbd5e1;text-decoration:none;font-size:13px}
-nav a:hover{color:var(--blue)}
-button{cursor:pointer;border:0}
-.hero{padding:75px 7%;min-height:440px;display:flex;align-items:center;justify-content:space-between;gap:25px;background:radial-gradient(ellipse at 80% 50%,#26306c 0%,#10172e 35%,#080b14 75%)}
-.hero h1{font-size:clamp(38px,6vw,70px);line-height:1.05;margin:15px 0}
-.hero h1 span{color:var(--blue)}
-.hero p{color:#aab5ca;line-height:1.7;max-width:500px}
-.hero img{width:min(40%,350px);filter:drop-shadow(0 0 30px #00d9ff55);animation:float 4s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-18px) rotate(4deg)}}
-.btn{padding:13px 22px;border-radius:9px;background:linear-gradient(100deg,var(--blue),var(--purple));color:#06101b;font-weight:bold;margin-top:20px}
-.section{padding:45px 5%}
-.heading{font-size:28px;margin-bottom:25px}.heading span{color:var(--blue)}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
-.filters button{padding:10px 17px;border-radius:20px;background:#151d30;color:white;border:1px solid #293550}
-.filters button.active,.filters button:hover{background:var(--blue);color:#07111c}
-.search{padding:12px 16px;background:#121a2b;color:white;border:1px solid #33415c;border-radius:10px;min-width:210px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
-.card{background:linear-gradient(145deg,#151d30,#0c1220);border:1px solid #27344d;border-radius:17px;overflow:hidden;transition:.35s;position:relative}
-.card:hover{transform:translateY(-9px);border-color:var(--blue);box-shadow:0 12px 35px #00d9ff22}
-.product-img{height:205px;background:radial-gradient(circle,#27375a,#101626);display:grid;place-items:center;overflow:hidden}
-.product-img img{width:85%;height:85%;object-fit:contain;transition:.5s}
-.card:hover .product-img img{transform:scale(1.13) rotate(-5deg)}
-.details{padding:17px}
-.tag{font-size:11px;color:var(--blue);letter-spacing:1px}
-.details h3{margin:9px 0;font-size:18px}
-.desc{font-size:12px;color:#9ba9bd;line-height:1.5;min-height:36px}
-.price{font-size:21px;font-weight:bold;margin:12px 0}
-.old{font-size:12px;color:#718096;text-decoration:line-through;margin-left:7px}
-.rating{color:#ffc857;font-size:13px}
-.actions{display:flex;gap:8px;margin-top:12px}
-.actions button{flex:1;padding:10px 5px;border-radius:8px;background:#172b43;color:var(--blue);font-weight:bold}
-.actions button.buy{background:linear-gradient(100deg,var(--blue),var(--purple));color:#06101b}
-.actions button:hover{filter:brightness(1.2)}
-.heart{position:absolute;right:13px;top:13px;background:#101827;color:#ff6b9b;border-radius:50%;width:35px;height:35px;font-size:19px}
-.panel{background:#111a2b;border:1px solid #283750;border-radius:15px;padding:22px;margin-top:20px}
-.profile{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.avatar{width:75px;height:75px;border-radius:50%;background:linear-gradient(130deg,var(--blue),var(--purple));display:grid;place-items:center;font-size:30px;font-weight:bold;color:#07111c}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:20px}
-.stat{background:#172238;padding:17px;border-radius:12px}
-.stat strong{display:block;font-size:23px;color:var(--blue);margin-top:8px}
-.cart-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #29364d}
-.cart-row button{background:#42202f;color:#ff8da9;padding:8px;border-radius:7px}
-footer{text-align:center;padding:30px;color:#718096;border-top:1px solid #263044}
-.modal{display:none;position:fixed;inset:0;background:#000b;z-index:40;align-items:center;justify-content:center;padding:15px}
-.modal-box{background:#111a2b;border:1px solid #00d9ff66;border-radius:18px;padding:25px;width:min(520px,100%);max-height:85vh;overflow:auto}
-.modal-box img{width:100%;height:200px;object-fit:contain}
-.close{float:right;background:#26344d;color:white;padding:8px 12px;border-radius:7px}
-@media(max-width:650px){header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:center}.hero{padding:55px 6%;flex-direction:column;text-align:center}.hero img{width:65%}.section{padding:35px 4%}}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--cyan:#54eaff;--purple:#a46bff;--bg:#080b14;--panel:#131b2b}
+body{font-family:Inter,Arial;background:radial-gradient(ellipse at 15% 5%,#172d50,transparent 40%),radial-gradient(ellipse at 90% 30%,#32194a,transparent 35%),var(--bg);color:#fff;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;color:inherit}a{color:inherit;text-decoration:none}
+header{height:70px;position:sticky;top:0;z-index:20;background:#090e19eF;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff20;display:flex;align-items:center;justify-content:space-between;padding:0 5%;gap:15px}
+.logo{font-size:26px;font-weight:900;letter-spacing:-2px}.logo span{color:var(--cyan)}
+nav{display:flex;gap:23px;font-size:11px;color:#bbc6d8}
+nav a:hover{color:var(--cyan)}
+.actions{display:flex;gap:9px;align-items:center}
+.icon{background:#182338;border:1px solid #ffffff25;border-radius:50%;width:38px;height:38px;font-size:17px;position:relative}
+.badge{position:absolute;right:-4px;top:-5px;background:#ff5c9c;border-radius:20px;padding:3px 6px;font-size:9px}
+.avatar{background:linear-gradient(120deg,var(--cyan),var(--purple));color:#07101a;border-radius:50%;width:30px;height:30px;display:inline-grid;place-items:center;font-weight:900}
+.hero{max-width:1500px;margin:auto;padding:25px 4%;display:grid;grid-template-columns:1fr 280px;gap:15px}
+.stage{min-height:580px;position:relative;overflow:hidden;border-radius:25px;border:1px solid #ffffff25;background:radial-gradient(ellipse at center,#304c78,#191d39 50%,#090d18 85%);box-shadow:0 20px 80px #0009,inset 0 0 50px #55dfff22}
+.stage:before,.stage:after{content:"";position:absolute;inset:10% 13%;border:2px solid #62eaff99;clip-path:polygon(15% 0,85% 0,100% 100%,0 100%);transform:perspective(400px) rotateX(55deg);box-shadow:0 0 30px #42dcff;animation:glow 4s infinite}
+.stage:after{inset:20% 20% 8%;border-color:#b66dff;box-shadow:0 0 30px #a46bff;animation-delay:1s}
+@keyframes glow{50%{opacity:.4;filter:brightness(2)}}
+.gridbg{position:absolute;inset:60% -20% -40%;background-image:linear-gradient(#65eaff22 1px,transparent 1px),linear-gradient(90deg,#65eaff22 1px,transparent 1px);background-size:40px 40px;transform:perspective(250px) rotateX(58deg)}
+.stage-label{position:absolute;z-index:4;top:22px;left:25px;font-size:10px;letter-spacing:3px;color:var(--cyan);font-weight:bold}
+.live{position:absolute;z-index:4;right:25px;top:22px;color:#9bffbc;font-size:10px}
+.tools{position:absolute;z-index:5;top:65px;left:50%;transform:translateX(-50%);display:flex;gap:5px;padding:8px;border-radius:30px;background:#111b30df;border:1px solid #ffffff25}
+.tools button{background:none;padding:8px 10px;font-size:10px;border-radius:20px;color:#c6d5e8}
+.tools button:hover{background:#ffffff20;color:var(--cyan)}
+.tools span{display:block;font-size:17px;margin-bottom:3px}
+.showcase{position:absolute;z-index:3;inset:15% 5% 8%;display:grid;place-items:center}
+.showcase img{width:85%;height:100%;max-height:430px;object-fit:contain;filter:drop-shadow(0 20px 30px #000) drop-shadow(0 0 25px #3ceaff88);animation:float 5s ease-in-out infinite;transition:.3s}
+@keyframes float{50%{transform:translateY(-17px) rotate(3deg)}}
+.callout{position:absolute;z-index:5;padding:12px;background:#121b2ddd;border:1px solid #ffffff30;border-radius:12px;max-width:165px;backdrop-filter:blur(12px);font-size:10px;box-shadow:0 10px 30px #0006}
+.callout small{display:block;color:#aebbd0;margin-top:5px;line-height:1.5}
+.c1{left:5%;bottom:23%}.c2{right:6%;top:32%}.c3{right:15%;bottom:10%}
+.stage-bottom{position:absolute;z-index:5;bottom:15px;left:50%;transform:translateX(-50%);background:#142039dd;border:1px solid #ffffff30;border-radius:30px;padding:11px 20px;font-size:10px;white-space:nowrap}
+.side{display:flex;flex-direction:column;gap:13px}
+.panel{background:linear-gradient(140deg,#1a2437ed,#101624ed);border:1px solid #ffffff22;border-radius:17px;padding:18px;box-shadow:0 15px 35px #0005}
+.eyebrow{font-size:10px;color:var(--cyan);letter-spacing:2px;font-weight:800}
+.panel h1{font-size:24px;margin-top:10px}
+.muted{font-size:10px;color:#98a7bd;margin-top:6px}
+.price{font-size:23px;font-weight:900;margin:14px 0}
+.price del{font-size:11px;color:#8390a4;margin-left:8px;font-weight:400}
+.sizes{display:flex;gap:7px;margin:10px 0}
+.sizes button{background:#172238;border:1px solid #61738d;border-radius:6px;padding:7px 10px;font-size:10px}
+.sizes button:focus{border-color:var(--cyan);color:var(--cyan)}
+.stock{font-size:10px;color:#8dffad;margin:12px 0}
+.primary{background:linear-gradient(110deg,#38eaff,#7d8bff,#c05fff);color:#07101b;font-weight:900;border:0;border-radius:30px;padding:13px;width:100%;font-size:10px;box-shadow:0 0 22px #4bdfff55;transition:.2s}
+.primary:hover{transform:translateY(-3px);box-shadow:0 0 30px #4bdfff99}
+.secondary{background:transparent;border:1px solid #ffffff35;border-radius:30px;padding:11px;width:100%;margin-top:9px;font-size:10px}
+.mini{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:10px}
+.mini img{width:43px;height:43px;object-fit:contain;background:#26354d;border-radius:8px}
+.mini div{flex:1}.mini small{display:block;color:#9eacc0;margin-top:4px}
+.section{max-width:1500px;margin:auto;padding:45px 5%}
+.section h2{font-size:27px;letter-spacing:-1px}
+.section h2 span{color:var(--cyan)}
+.section p{color:#9ba9be;font-size:11px;margin-top:8px}
+.controls{display:flex;gap:10px;margin:22px 0 13px}
+.search{flex:1;min-width:0;background:#131d2e;border:1px solid #ffffff25;border-radius:11px;color:white;padding:13px;outline:none}
+select{background:#131d2e;color:white;border:1px solid #ffffff25;border-radius:11px;padding:10px}
+.categories{display:flex;gap:8px;overflow:auto;padding:8px 0 18px}
+.categories button{white-space:nowrap;background:#131d2e;border:1px solid #ffffff25;color:#b6c3d5;border-radius:30px;padding:9px 15px;font-size:10px}
+.categories button.active,.categories button:hover{background:var(--cyan);color:#06101a}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{position:relative;background:linear-gradient(145deg,#192338,#101624);border:1px solid #ffffff20;border-radius:16px;overflow:hidden;transition:.3s;animation:appear .5s both}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.card:hover{transform:translateY(-7px);border-color:var(--cyan);box-shadow:0 15px 35px #1dcfff25}
+.product-image{height:185px;background:radial-gradient(circle,#344c70,#171e30);display:grid;place-items:center;cursor:pointer;overflow:hidden}
+.product-image img{width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 13px 12px #0009);transition:.5s}
+.card:hover img{transform:scale(1.13) rotate(-4deg)}
+.heart{position:absolute;z-index:2;right:10px;top:10px;border:1px solid #ffffff35;background:#10192c;border-radius:50%;width:32px;height:32px;color:#ff7da9;font-size:17px}
+.card-content{padding:13px}
+.tag{font-size:9px;color:var(--cyan);letter-spacing:1px}
+.card h3{font-size:13px;margin:8px 0}
+.rating{font-size:10px;color:#ffcf71}
+.desc{font-size:10px;color:#9aa8bd;line-height:1.5;min-height:32px;margin:8px 0}
+.card-price{font-size:16px;font-weight:900}
+.card-price del{font-size:10px;color:#8390a4;margin-left:6px;font-weight:400}
+.card-buttons{display:flex;gap:7px;margin-top:12px}
+.card-buttons button{flex:1;background:#24334b;color:var(--cyan);padding:10px 4px;border-radius:8px;font-size:9px;font-weight:800}
+.card-buttons .add{background:linear-gradient(110deg,#38eaff,#a46bff);color:#06101a}
+.empty{grid-column:1/-1;padding:35px;text-align:center;border:1px dashed #ffffff35;color:#9caabe;border-radius:14px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feature{padding:23px;border:1px solid #ffffff20;background:#141d2c;border-radius:15px}
+.feature strong{display:block;margin:10px 0;font-size:13px}.feature p{line-height:1.6}
+.drawer{position:fixed;inset:0;background:#000a;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer-box{position:absolute;right:0;top:0;height:100%;width:min(430px,100%);overflow:auto;background:#101725;border-left:1px solid #ffffff25;padding:23px;transform:translateX(100%);transition:.3s}
+.drawer.open .drawer-box{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.close{width:34px;height:34px;border-radius:50%;background:#26334a;border:1px solid #ffffff30}
+.cart-line{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid #ffffff18}
+.cart-line img{width:65px;height:65px;object-fit:contain;background:#25334a;border-radius:9px}
+.cart-line div{flex:1;font-size:11px}.cart-line small{display:block;color:#9eacc0;margin:6px 0}
+.qty{display:flex;align-items:center;gap:9px}.qty button{background:#263650;border-radius:5px;width:23px;height:23px}
+.remove{background:none!important;color:#ff81a7!important;width:auto!important}
+.total{display:flex;justify-content:space-between;margin:18px 0;font-size:18px;font-weight:900}
+.modal{position:fixed;z-index:50;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:15px}
+.modal.open{display:flex}
+.modal-box{width:min(650px,100%);max-height:90vh;overflow:auto;background:#141d2d;border:1px solid #54eaff77;border-radius:20px;padding:23px;box-shadow:0 0 55px #38dfff33}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.detail img{width:100%;height:240px;object-fit:contain;background:#25334a;border-radius:12px}
+.detail h2{font-size:21px;margin:10px 0}
+.detail p{font-size:12px;color:#aebbd0;line-height:1.7;margin:12px 0}
+.profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+.stat{padding:13px;background:#202c40;border-radius:10px;font-size:10px;color:#9ba9bd}
+.stat b{display:block;font-size:20px;color:var(--cyan);margin-top:7px}
+.field{width:100%;padding:13px;margin:6px 0;background:#0d1422;color:white;border:1px solid #ffffff25;border-radius:9px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#dffaff;color:#07101a;padding:12px 20px;border-radius:30px;font-size:12px;font-weight:800;opacity:0;transition:.3s;z-index:80;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;padding:30px;color:#8492a8;border-top:1px solid #ffffff18;font-size:10px}
+@media(max-width:1000px){.products{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:740px){
+ header{height:auto;min-height:65px;padding:10px 4%;flex-wrap:wrap}
+ nav{order:3;width:100%;justify-content:center;gap:15px;font-size:9px;padding:5px}
+ .hero{display:flex;flex-direction:column;padding:15px 3%}
+ .stage{min-height:460px}.showcase{inset:17% 3% 8%}
+ .showcase img{max-height:330px;width:95%}
+ .tools{top:60px}.tools button{padding:7px;font-size:9px}
+ .callout{max-width:115px;padding:8px;font-size:9px}.callout small{font-size:8px}
+ .c1{left:3%;bottom:22%}.c2{right:3%;top:31%}.c3{display:none}
+ .side{display:grid;grid-template-columns:1fr 1fr}.side .panel:first-child{grid-column:1/-1}
+ .section{padding:35px 4%}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .product-image{height:145px}.card-content{padding:10px}
+ .section h2{font-size:22px}.features{grid-template-columns:1fr}
+ .detail{grid-template-columns:1fr}.detail img{height:180px}
+}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">SHOP<span>X.</span></div>
-<nav>
-<a href="#home">HOME</a><a href="#products">PRODUCTS</a><a href="#profile">PROFILE</a><a href="#cart">CART 🛒 <span id="cartCount">0</span></a>
-</nav>
+<a class="logo" href="#home">SHOP<span>X</span>.</a>
+<nav><a href="#home">HOME</a><a href="#catalog">DISCOVER</a><a href="#features">EXPERIENCE</a><a href="#catalog">COLLECTIONS</a></nav>
+<div class="actions">
+<button class="icon" onclick="openCart()">🛒<span class="badge" id="cartCount">0</span></button>
+<button class="icon" onclick="openWishes()">♡</button>
+<button class="icon" onclick="openProfile()">👤</button>
+</div>
 </header>
-
+<main>
 <section class="hero" id="home">
-<div>
-<div class="tag">✦ THE FUTURE OF SHOPPING</div>
-<h1>SHOP SMART.<br><span>LIVE BETTER.</span></h1>
-<p>Discover premium technology, fashion and lifestyle products with an extraordinary digital shopping experience.</p>
-<button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">EXPLORE PRODUCTS ↗</button>
+<div class="stage" id="stage">
+<div class="gridbg"></div>
+<div class="stage-label">SHOPX / IMMERSIVE SHOWROOM</div>
+<div class="live">● LIVE EXPERIENCE</div>
+<div class="tools">
+<button onclick="rotate()"><span>⟳</span>Rotate</button>
+<button onclick="zoom()"><span>⌕</span>Zoom</button>
+<button onclick="explode()"><span>✧</span>Explore</button>
+<button onclick="vr()"><span>◉</span>VR Mode</button>
 </div>
-<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" alt="Premium headphones">
-</section>
-
-<section class="section" id="products">
-<h2 class="heading">EXPLORE <span>COLLECTION</span></h2>
-<div class="filters">
-<input class="search" id="search" placeholder="Search products..." oninput="renderProducts()">
-<button class="active" onclick="setCategory('All',this)">All</button>
-<button onclick="setCategory('Electronics',this)">Electronics</button>
-<button onclick="setCategory('Fashion',this)">Fashion</button>
-<button onclick="setCategory('Accessories',this)">Accessories</button>
+<div class="showcase"><img id="heroImg" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1000" alt="Featured product"></div>
+<div class="callout c1"><b>ADVANCED DESIGN</b><small>Premium materials and modern engineering.</small></div>
+<div class="callout c2"><b>SMART TECHNOLOGY</b><small>Made for your everyday lifestyle.</small></div>
+<div class="callout c3"><b>FUTURE READY</b><small>Discover something extraordinary.</small></div>
+<div class="stage-bottom">SHOPX APEX / <span style="color:var(--cyan)">ROTATE 360°</span></div>
 </div>
-<div class="products" id="productGrid"></div>
-</section>
-
-<section class="section" id="cart">
-<h2 class="heading">YOUR <span>SHOPPING CART</span></h2>
-<div class="panel" id="cartItems">Your cart is empty. Explore products!</div>
-<div class="panel"><h3>Order Summary</h3><h2 style="color:var(--blue);margin:12px 0" id="cartTotal">₹0</h2><button class="btn" onclick="checkout()">PROCEED TO CHECKOUT ↗</button></div>
-</section>
-
-<section class="section" id="profile">
-<h2 class="heading">DIGITAL <span>PROFILE</span></h2>
+<aside class="side">
 <div class="panel">
-<div class="profile">
-<div class="avatar" id="avatar">U</div>
-<div><h2 id="displayName">ShopX Customer</h2><p style="color:#9ba9bd;margin-top:7px">Premium Member ✦</p></div>
+<div class="eyebrow">FEATURED DROP · 2026</div>
+<h1 id="heroName">APEX RUNNER X1</h1>
+<div class="muted" id="heroBrand">SHOPX LAB / NEON BLACK</div>
+<div class="price" id="heroPrice">₹5,999</div>
+<div class="muted">SELECT SIZE</div>
+<div class="sizes"><button>7</button><button>8</button><button>9</button><button>10</button><button>11</button></div>
+<div class="stock">● AVAILABLE · READY TO SHIP</div>
+<button class="primary" onclick="add(1)">ADD TO CART</button>
+<button class="secondary" onclick="wish(1)">♡ ADD TO WISHLIST</button>
 </div>
-<div style="margin-top:20px;display:grid;gap:10px">
-<input class="search" id="userName" placeholder="Enter your name">
-<input class="search" id="userEmail" type="email" placeholder="Enter your email">
-<button class="btn" style="width:max-content" onclick="saveProfile()">SAVE PROFILE</button>
+<div class="panel"><b style="font-size:12px">YOUR CART</b><div id="miniCart" class="muted">Your bag is waiting.</div><div class="total" style="font-size:12px"><span>SUBTOTAL</span><b id="miniTotal">₹0</b></div><button class="secondary" onclick="openCart()">VIEW SHOPPING BAG ↗</button></div>
+</aside>
+</section>
+<section class="section" id="catalog">
+<div class="eyebrow">CURATED FOR YOU</div>
+<h2>EXPLORE THE <span>UNIVERSE</span></h2>
+<p>Discover tech, style and everyday essentials.</p>
+<div class="controls">
+<input class="search" id="search" placeholder="⌕  Search products, brands, categories..." oninput="render()">
+<select id="sort" onchange="render()"><option value="featured">Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="rating">Top Rated</option></select>
 </div>
-<div class="stats">
-<div class="stat">Cart Items<strong id="profileCart">0</strong></div>
-<div class="stat">Wishlist<strong id="wishCount">0</strong></div>
-<div class="stat">Orders<strong id="orderCount">0</strong></div>
+<div class="categories" id="categories">
+<button class="active" onclick="category('All',this)">ALL PRODUCTS</button>
+<button onclick="category('Electronics',this)">ELECTRONICS</button>
+<button onclick="category('Fashion',this)">FASHION</button>
+<button onclick="category('Footwear',this)">FOOTWEAR</button>
+<button onclick="category('Accessories',this)">ACCESSORIES</button>
+<button onclick="category('Home',this)">HOME & LIVING</button>
+<button onclick="category('Beauty',this)">BEAUTY</button>
 </div>
+<div class="eyebrow" id="resultCount" style="margin:8px 0 15px">24 PRODUCTS</div>
+<div class="products" id="products"></div>
+</section>
+<section class="section" id="features">
+<div class="eyebrow">MORE THAN A STORE</div><h2>SHOPPING, <span>REIMAGINED.</span></h2>
+<div class="features" style="margin-top:20px">
+<div class="feature"><div style="font-size:25px;color:var(--cyan)">✧</div><strong>Immersive showroom</strong><p>Interactive product visuals with motion, zoom and a futuristic digital atmosphere.</p></div>
+<div class="feature"><div style="font-size:25px;color:var(--cyan)">◈</div><strong>Your personal space</strong><p>Save favourites, manage your cart and customise your customer profile.</p></div>
+<div class="feature"><div style="font-size:25px;color:var(--cyan)">⌁</div><strong>Smart discovery</strong><p>Search this catalogue, filter categories and sort by price or rating.</p></div>
 </div>
 </section>
+</main>
+<footer>© 2026 SHOPX · THE FUTURE OF DIGITAL SHOPPING · DEMO STORE</footer>
 
-<footer>© 2026 SHOPX · FUTURE SHOPPING EXPERIENCE</footer>
+<div class="drawer" id="drawer" onclick="if(event.target===this)closeCart()">
+<div class="drawer-box">
+<div class="drawer-head"><h2>YOUR SHOPPING BAG</h2><button class="close" onclick="closeCart()">✕</button></div>
+<div id="cartLines"></div>
+<div class="total"><span>TOTAL</span><b id="cartTotal">₹0</b></div>
+<button class="primary" onclick="checkout()">PROCEED TO CHECKOUT ↗</button>
+<p class="muted" style="text-align:center;margin-top:12px">Demo checkout · No real payment is collected.</p>
+</div></div>
 
-<div class="modal" id="productModal">
-<div class="modal-box">
-<button class="close" onclick="closeModal()">CLOSE ✕</button>
-<div id="modalContent"></div>
+<div class="modal" id="productModal" onclick="if(event.target===this)closeModal('productModal')">
+<div class="modal-box"><div class="modal-head"><b class="eyebrow">PRODUCT INTELLIGENCE</b><button class="close" onclick="closeModal('productModal')">✕</button></div><div id="detail"></div></div>
 </div>
+<div class="modal" id="profileModal" onclick="if(event.target===this)closeModal('profileModal')">
+<div class="modal-box"><div class="modal-head"><b class="eyebrow">YOUR SHOPX PROFILE</b><button class="close" onclick="closeModal('profileModal')">✕</button></div>
+<div style="display:flex;align-items:center;gap:12px"><span class="avatar" id="profileAvatar">S</span><h2 id="profileTitle">Your Profile</h2></div>
+<div class="profile-stats"><div class="stat">CART ITEMS<b id="statCart">0</b></div><div class="stat">WISHLIST<b id="statWish">0</b></div><div class="stat">ORDERS<b id="statOrders">0</b></div></div>
+<input class="field" id="name" placeholder="Your name"><input class="field" id="email" type="email" placeholder="Email address">
+<button class="primary" onclick="saveProfile()">SAVE PROFILE</button><p class="muted">Profile data is stored locally in this browser.</p>
+</div></div>
+<div class="modal" id="wishModal" onclick="if(event.target===this)closeModal('wishModal')">
+<div class="modal-box"><div class="modal-head"><b class="eyebrow">YOUR WISHLIST</b><button class="close" onclick="closeModal('wishModal')">✕</button></div><div id="wishItems"></div></div>
 </div>
+<div class="toast" id="toast">Added successfully</div>
 
 <script>
-const products=[
-{id:1,name:"Sony WH-1000XM5",category:"Electronics",price:24990,old:29990,rating:"★★★★★ 4.8",brand:"Sony",color:"Black",stock:"In Stock",desc:"Premium wireless noise cancelling headphones with immersive sound.",spec:"Bluetooth 5.2 • 30-hour battery • Active noise cancellation",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"},
-{id:2,name:"Apple Watch Series",category:"Electronics",price:32900,old:39900,rating:"★★★★★ 4.7",brand:"Apple",color:"Silver",stock:"In Stock",desc:"Smart watch with fitness tracking and modern health features.",spec:"AMOLED display • GPS • Water resistant",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"},
-{id:3,name:"Nike Air Sneakers",category:"Fashion",price:5999,old:7999,rating:"★★★★★ 4.6",brand:"Nike",color:"White",stock:"In Stock",desc:"Comfortable everyday sneakers with a sporty premium design.",spec:"Lightweight • Breathable • Cushioned sole",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"},
-{id:4,name:"Classic Sunglasses",category:"Accessories",price:1499,old:2199,rating:"★★★★☆ 4.4",brand:"Urban Style",color:"Black",stock:"In Stock",desc:"Stylish sunglasses designed for everyday comfort.",spec:"UV protection • Lightweight frame",image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500"},
-{id:5,name:"Premium Backpack",category:"Fashion",price:2499,old:3499,rating:"★★★★★ 4.5",brand:"Urban Gear",color:"Black",stock:"In Stock",desc:"Spacious backpack for work, travel and daily essentials.",spec:"Laptop compartment • Water resistant fabric",image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"},
-{id:6,name:"Wireless Speaker",category:"Electronics",price:3999,old:4999,rating:"★★★★★ 4.6",brand:"SoundPro",color:"Blue",stock:"In Stock",desc:"Portable speaker with powerful sound and deep bass.",spec:"Bluetooth • Rechargeable • Portable design",image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500"}
-];
-let category="All",cart=JSON.parse(localStorage.getItem("shopxCart")||"[]"),wishlist=JSON.parse(localStorage.getItem("shopxWish")||"[]"),orders=JSON.parse(localStorage.getItem("shopxOrders")||"[]");
-function money(n){return "₹"+n.toLocaleString("en-IN")}
-function setCategory(c,b){category=c;document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderProducts()}
-function renderProducts(){
-let q=document.getElementById("search").value.toLowerCase();
-let list=products.filter(p=>(category==="All"||p.category===category)&&(p.name.toLowerCase().includes(q)||p.brand.toLowerCase().includes(q)));
-document.getElementById("productGrid").innerHTML=list.map(p=>`
-<div class="card">
-<button class="heart" onclick="toggleWish(${p.id})">${wishlist.includes(p.id)?"♥":"♡"}</button>
-<div class="product-img"><img src="${p.image}" alt="${p.name}"></div>
-<div class="details"><div class="tag">${p.category} · ${p.brand}</div><h3>${p.name}</h3><div class="rating">${p.rating}</div><p class="desc">${p.desc}</p><div class="price">${money(p.price)} <span class="old">${money(p.old)}</span></div>
-<div class="actions"><button onclick="showDetails(${p.id})">DETAILS</button><button class="buy" onclick="addCart(${p.id})">ADD TO CART +</button></div></div></div>`).join("")||"No products found.";
-}
-function showDetails(id){
-let p=products.find(x=>x.id===id);
-document.getElementById("modalContent").innerHTML=`<img src="${p.image}"><div class="tag">${p.category} · ${p.brand}</div><h2 style="margin:12px 0">${p.name}</h2><div class="rating">${p.rating}</div><h2 style="color:var(--blue);margin:15px 0">${money(p.price)} <span class="old">${money(p.old)}</span></h2><p>${p.desc}</p><p style="margin-top:12px;color:#9ba9bd">Brand: ${p.brand}<br>Colour: ${p.color}<br>Availability: ${p.stock}<br>Specifications: ${p.spec}</p><button class="btn" onclick="addCart(${p.id});closeModal()">ADD TO CART</button>`;
-document.getElementById("productModal").style.display="flex";
-}
-function closeModal(){document.getElementById("productModal").style.display="none"}
-function addCart(id){let item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});save();alert("Product added to cart!")}
-function toggleWish(id){wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];localStorage.setItem("shopxWish",JSON.stringify(wishlist));renderProducts();update()}
-function removeCart(id){cart=cart.filter(x=>x.id!==id);save()}
-function save(){localStorage.setItem("shopxCart",JSON.stringify(cart));update()}
-function update(){
-let total=0;
-document.getElementById("cartCount").textContent=cart.reduce((a,x)=>a+x.qty,0);
-document.getElementById("profileCart").textContent=cart.reduce((a,x)=>a+x.qty,0);
-document.getElementById("wishCount").textContent=wishlist.length;
-document.getElementById("orderCount").textContent=orders.length;
-document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>{let p=products.find(y=>y.id===x.id);total+=p.price*x.qty;return `<div class="cart-row"><div><b>${p.name}</b><br><small>${money(p.price)} × ${x.qty}</small></div><button onclick="removeCart(${p.id})">REMOVE</button></div>`}).join(""):"Your cart is empty. Explore products!";
-document.getElementById("cartTotal").textContent=money(total);
-}
-function checkout(){if(!cart.length){alert("Your cart is empty!");return}orders.push({date:new Date().toLocaleDateString(),items:cart.length,total:cart.reduce((a,x)=>a+products.find(p=>p.id===x.id).price*x.qty,0)});localStorage.setItem("shopxOrders",JSON.stringify(orders));cart=[];save();alert("Demo order placed successfully! No payment was taken.")}
-function saveProfile(){let n=document.getElementById("userName").value.trim(),e=document.getElementById("userEmail").value.trim();if(!n){alert("Please enter your name");return}localStorage.setItem("shopxName",n);localStorage.setItem("shopxEmail",e);document.getElementById("displayName").textContent=n;document.getElementById("avatar").textContent=n[0].toUpperCase();alert("Profile saved!")}
-let savedName=localStorage.getItem("shopxName"),savedEmail=localStorage.getItem("shopxEmail");if(savedName){document.getElementById("displayName").textContent=savedName;document.getElementById("avatar").textContent=savedName[0].toUpperCase();document.getElementById("userName").value=savedName;document.getElementById("userEmail").value=savedEmail||""}
-renderProducts();update();
-</script>
-</body>
-</html>
+const raw=[
+[1,"Apex Runner X1","SHOPX LAB","Footwear",5999,7999,4.9,"Futuristic performance sneakers with responsive cushioning.","Breathable knit · Energy-return sole","1542291026-7eec264c27ff"],
+[2,"Sonic Pro Headphones","SONY","Electronics",24990,29990,4.8,"Immersive wireless audio with adaptive noise cancellation.","Bluetooth · 30-hour battery","1505740420928-5e560c06d30e"],
+[3,"Nova Smart Watch","APPLE","Electronics",32900,39900,4.7,"A refined smart companion for movement and everyday life.","AMOLED · GPS · Water resistant","1523275335684-37898b6baf30"],
+[4,"AirFlex Sneakers","NIKE","Footwear",7499,9999,4.7,"Street-ready sneakers with a responsive feel.","Mesh upper · Cushioned sole","1600185365483-26d7a4cc7519"],
+[5,"Orbit Camera","CANON","Electronics",54990,62990,4.8,"Capture detailed moments with a versatile compact camera.","24MP · 4K video","1516035069371-29a1b244cc32"],
+[6,"Pulse Speaker","JBL","Electronics",3999,4999,4.6,"Portable sound with rich bass and room-filling audio.","Bluetooth · Rechargeable","1608043152269-423dbba4e7e1"],
+[7,"Urban Explorer Pack","NORTH STAR","Fashion",2499,3499,4.5,"A versatile backpack for work, travel and daily carry.","Laptop sleeve · 22L","1553062407-98eeb64c6a62"],
+[8,"Aero Classic Shades","RAY-BAN","Accessories",4999,6999,4.6,"Timeless sunglasses with a contemporary silhouette.","UV protection · Lightweight","1511499767150-a48a237f0083"],
+[9,"Studio Smartphone","SAMSUNG","Electronics",45999,52999,4.8,"A vivid display and capable camera in a sleek design.","AMOLED · 5G","1511707171634-5f897ff02aa9"],
+[10,"Minimal Chronograph","FOSSIL","Accessories",8999,11999,4.5,"A refined everyday timepiece with classic detailing.","Quartz · Steel case","1524592094714-0f0654e20314"],
+[11,"Cloud Knit Hoodie",
